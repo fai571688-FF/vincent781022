@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>台股收盤判讀卡｜Vincent 陳博誌</title><meta name="description" content="用三題練習讀懂巴菲特辭世當天的台股反應，再用收盤判讀卡對照自己的行情資料。">
+<style>
+:root{--paper:#f5efdf;--ink:#21332b;--quiet:#525c50;--rust:#873f25;--rule:#c6b89d;--light:#fffbf1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:48rem;margin:auto;padding:1rem clamp(1rem,5vw,3rem) 3rem}header,section,footer{margin-block:1.45rem}header{border-top:2px solid var(--rust);padding-top:1.15rem}.tag{color:var(--rust);font-weight:750;margin:0}h1{font-size:clamp(2.25rem,8vw,4rem);line-height:1.13;margin:.55rem 0 1rem;letter-spacing:-.045em}h2{font-size:clamp(1.35rem,5vw,1.85rem);line-height:1.3;margin:.4rem 0 .8rem}p{margin:.5rem 0 1rem}.panel{background:var(--light);border:1px solid var(--rule);border-top:3px solid var(--rust);padding:clamp(1rem,4vw,1.75rem)}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:2.8rem;padding:.63rem .95rem;background:var(--ink);border:1px solid var(--ink);color:white;font:inherit;font-weight:700;text-decoration:none;border-radius:.3rem;cursor:pointer}.secondary{background:transparent;color:var(--ink)}a{color:var(--rust);text-underline-offset:.16em}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:750;font-size:1.2rem;line-height:1.45;padding:0;margin:.45rem 0 .85rem}.choice{display:flex;gap:.6rem;align-items:baseline;padding:.72rem;margin:.45rem 0;border:1px solid var(--rule);border-radius:.3rem;cursor:pointer}.choice:has(input:checked){background:#eee4cd;border-color:var(--rust)}input{accent-color:var(--rust);font:inherit}.quiet{color:var(--quiet)}.error{color:var(--rust);font-weight:700}.fields{display:grid;gap:.75rem}.fields label{font-weight:650;display:grid;gap:.2rem}.fields input{min-height:2.7rem;width:100%;min-width:0;padding:.45rem .55rem;border:1px solid var(--quiet);border-radius:.25rem;background:white;color:var(--ink)}.readout{background:#ece3d0;padding:.85rem;margin-top:1rem}.readout p:last-child{margin-bottom:0}.review{padding-left:1.3rem}.review li{margin-bottom:.65rem}.line{background:var(--ink);color:var(--light)}.line .btn{background:var(--light);color:var(--ink);border-color:var(--light)}.line :focus-visible{outline-color:var(--light)}footer{border-top:1px solid var(--rule);padding-top:.8rem}[hidden]{display:none!important}@media(min-width:39rem){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><main>
+<header><p class="tag">Vincent 陳博誌｜台股專題</p><h1>台股收盤判讀卡</h1><p>巴菲特辭世後，波克夏 B 股盤後走低，台股開盤卻漲了 722.34 點。先用三題練習分辨交易時段和市場，再用同一套方法看自己的行情。</p><div class="actions"><a class="btn" href="#quiz">開始三題測驗</a><a class="btn secondary" href="#tool">直接使用判讀工具</a></div></header>
+<section class="panel" id="quiz" aria-labelledby="quizTitle">
+<h2 id="quizTitle" tabindex="-1">三題練習</h2>
+<noscript><p>開啟 JavaScript 即可作答，也可以直接參考下方的收盤對照步驟。</p></noscript>
+<form id="quizForm" hidden novalidate>
+<p id="progress" class="quiet"></p><fieldset id="choices"></fieldset><p id="quizError" class="error" role="alert" hidden>請先選一個答案。</p>
+<div class="actions"><button id="back" type="button" class="secondary">上一題</button><button id="next" type="submit">下一題</button></div>
+</form>
+<div id="quizResult" hidden><h3 id="score" tabindex="-1"></h3><ol class="review" id="review"></ol><div class="actions"><a class="btn" href="#tool">使用收盤判讀工具</a><button type="button" class="secondary" id="restart">重新測驗</button></div></div>
+</section>
+<section class="panel" id="tool" aria-labelledby="toolTitle"><h2 id="toolTitle">收盤判讀工具</h2><p>填同一交易日的資料。漲填正數，跌填負數。先看指數與台積電的方向，再比較上市上漲、下跌家數。</p>
+<form id="marketForm" hidden>
+<div class="fields">
+<label>台積電收盤漲跌幅（%）<input id="tsmc" type="number" inputmode="decimal" step="any" min="-100" required placeholder="例 1.2"></label>
+<label>加權指數收盤漲跌幅（%）<input id="indexMove" type="number" inputmode="decimal" step="any" min="-100" required placeholder="例 0.6"></label>
+<label>上市上漲家數<input id="advancers" type="number" inputmode="numeric" min="0" step="1" required placeholder="例 620"></label>
+<label>上市下跌家數<input id="decliners" type="number" inputmode="numeric" min="0" step="1" required placeholder="例 410"></label>
+</div>
+<div class="actions"><button type="submit">看判讀結果</button><button class="secondary" type="button" id="example">帶入練習範例</button></div>
+<p id="exampleNote" class="quiet" hidden>目前帶入的是示意資料。更改欄位後，請用同一交易日的四項資料重新判讀。</p>
+<div class="readout" id="marketResult" aria-live="polite" hidden></div>
+</form>
+<p><a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html">查證交所每日收盤行情</a></p>
+</section>
+<section class="panel line" aria-labelledby="lineTitle"><h2 id="lineTitle">想知道自己的資產是不是太集中？</h2><p>加入 Vincent 官方 LINE，了解財務健檢和資產配置諮詢。</p><a class="btn" href="https://line.me/ti/p/@bvf8998v">加入官方 LINE</a></section>
+<footer><p>案例取自 2026 年 12 月 2 日開盤與早盤行情。工具說明市場當天的方向與家數。</p><p><a href="https://www.berkshirehathaway.com/news/dec0126.pdf">波克夏公告</a> · <a href="https://www.cna.com.tw/news/afe/202612020037.aspx">台股早盤行情</a> · <a href="https://www.taifex.com.tw/cht/2/tX">台指期交易時段</a></p></footer>
+</main>
+<script>
+'use strict';
+const questions = [
+ {question:'台指期夜盤收盤早於辭世消息公開。夜盤已有的漲勢能說明什麼？',options:['市場在消息公布後才開始上漲','台股期貨在消息公開前已有漲勢','足以判斷台股當天收盤一定上漲'],correct:1,reason:'夜盤收在消息公開前，提供了消息公布前的比較基準。'},
+ {question:'波克夏 B 股盤後走低，台股卻開高。哪個解讀最合理？',options:['兩筆行情反映不同市場、不同時段','台股開高證明投資人看好波克夏','可以只用這一則消息解釋兩邊漲跌'],correct:0,reason:'波克夏 B 股是個股，台股加權指數是大盤，兩筆行情所處的交易時段也不同。'},
+ {question:'台積電和加權指數都漲。還要看什麼，才知道漲勢是否廣泛？',options:['加權指數站上多少點','波克夏股價是多少','上市股票上漲與下跌家數'],correct:2,reason:'家數能幫你分辨是較多股票一起漲，還是指數表現主要集中在少數權值股。'}
+];
+const byId = id => document.getElementById(id);
+const answers = Array(questions.length).fill(null);
+let step = 0;
+const quizForm = byId('quizForm');
+const quizResult = byId('quizResult');
+const choices = byId('choices');
+quizForm.hidden = false;
+function renderQuestion(moveFocus) {
+ const item = questions[step];
+ byId('progress').textContent = '第 ' + (step + 1) + ' 題，共 ' + questions.length + ' 題';
+ choices.replaceChildren();
+ const legend = document.createElement('legend');
+ legend.textContent = item.question;
+ legend.tabIndex = -1;
+ choices.append(legend);
+ item.options.forEach((option, index) => {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  label.className = 'choice';
+  input.type = 'radio';
+  input.name = 'answer';
+  input.value = String(index);
+  input.checked = answers[step] === index;
+  input.addEventListener('change', () => {
+   answers[step] = index;
+   byId('quizError').hidden = true;
+  });
+  label.append(input, document.createTextNode(option));
+  choices.append(label);
+ });
+ byId('back').hidden = step === 0;
+ byId('next').textContent = step === questions.length - 1 ? '看解析' : '下一題';
+ byId('quizError').hidden = true;
+ if (moveFocus) legend.focus();
+}
+function showResults() {
+ const score = questions.filter((item, index) => answers[index] === item.correct).length;
+ byId('score').textContent = '你答對 ' + score + ' / ' + questions.length + ' 題';
+ const review = byId('review');
+ review.replaceChildren();
+ questions.forEach((item, index) => {
+  const li = document.createElement('li');
+  const status = answers[index] === item.correct ? '答對。' : '正解是「' + item.options[item.correct] + '」。';
+  li.textContent = status + ' ' + item.reason;
+  review.append(li);
+ });
+ quizForm.hidden = true;
+ quizResult.hidden = false;
+ byId('score').focus();
+}
+quizForm.addEventListener('submit', event => {
+ event.preventDefault();
+ if (answers[step] === null) {
+  byId('quizError').hidden = false;
+  choices.querySelector('input').focus();
+  return;
+ }
+ if (step === questions.length - 1) showResults();
+ else { step += 1; renderQuestion(true); }
+});
+byId('back').addEventListener('click', () => { step -= 1; renderQuestion(true); });
+byId('restart').addEventListener('click', () => {
+ answers.fill(null);
+ step = 0;
+ quizResult.hidden = true;
+ quizForm.hidden = false;
+ renderQuestion(true);
+});
+renderQuestion(false);
+function analyzeMarket(tsmc, index, up, down) {
+ const direction = value => value > 0 ? '收漲' : value < 0 ? '收跌' : '收平';
+ const breadth = up > down ? '上漲家數較多' : up < down ? '下跌家數較多' : '上漲與下跌家數相同';
+ if (up + down === 0) return ['請先確認家數。', '上漲和下跌均為 0，目前無法判讀漲跌廣度。'];
+ const recap = '台積電' + direction(tsmc) + '，加權指數' + direction(index) + '，' + breadth + '。';
+ if (index > 0 && up > down) return [recap,'指數和漲跌家數方向一致。可再看哪些產業參與上漲。'];
+ if (index < 0 && up < down) return [recap,'指數和漲跌家數方向一致。可再看哪些產業下跌較多。'];
+ if (index > 0 && up <= down) return [recap,'指數上漲，但上漲家數沒有占優勢。可查權值股貢獻，看看漲勢是否集中。'];
+ if (index < 0 && up >= down) return [recap,'指數下跌，但下跌家數沒有占優勢。可查跌幅是否集中在部分權值股。'];
+ return [recap,'指數持平時，漲跌家數仍能反映個股表現。可再看產業分類。'];
+}
+const marketForm = byId('marketForm');
+const fieldIds = ['tsmc','indexMove','advancers','decliners'];
+const marketResult = byId('marketResult');
+marketForm.hidden = false;
+marketForm.addEventListener('input', () => { marketResult.hidden = true; });
+marketForm.addEventListener('submit', event => {
+ event.preventDefault();
+ const result = analyzeMarket(...fieldIds.map(id => byId(id).valueAsNumber));
+ marketResult.replaceChildren();
+ for (const line of result) {
+  const p = document.createElement('p');
+  p.textContent = line;
+  marketResult.append(p);
+ }
+ marketResult.hidden = false;
+});
+byId('example').addEventListener('click', () => {
+ [1.2, 0.6, 360, 620].forEach((value, index) => { byId(fieldIds[index]).value = String(value); });
+ byId('exampleNote').hidden = false;
+ marketForm.requestSubmit();
+});
+</script></body></html>
